@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscripción</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+nav {
+    background: #0000ff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+}
+.logo img {
+    height: 50px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    gap: 15px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* HAMBURGUESA */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+/* CONTENEDOR */
+.container {
+    max-width: 520px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-top: 5px solid #0000ff;
+}
+
+/* TITULO */
+h2 {
+    text-align: center;
+    color: #0000ff;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+input, select {
+    width: 55%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 3px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    
+}
+
+input:focus, select:focus {
+    border-color: #0000ff;
+}
+
+/* BOTÓN */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #0000ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: 000ff
+}
+
+/* ERROR */
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #0000ff;
+        width: 200px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .menu a {
+        padding: 10px;
+    }
+}
+.info-institucional {
+    background: #f8fafc;
+    border-left: 5px solid #0000ff
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.info-institucional h2 {
+    margin-top: 0;
+    color: #0f2d52;
+    font-size: 18px;
+}
+
+.info-institucional p {
+    font-size: 14px;
+    color: #0000ff;
+    line-height: 1.5;
+}
+h3 {
+    color: #0000ff;
+    margin-top: 15px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 15px 0;
+}
+
+label {
+    display: block;
+    margin: 5px 0;
+    font-size: 20px;
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+.tipo-solicitante {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.tipo-solicitante label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.tipo-solicitante label:hover {
+    background: #e2e8f0;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        <img src="img/logo.png" alt="Logo Universidad">
+    </div>
+
+    <div class="menu" id="menu">
+        <a href="dashboard.html">Inicio</a>
+        <a href="inscripcion.html">Inscripción</a>
+        <a href="lista.html">Solicitudes</a>
+        <a href="#" onclick="logout()">Salir</a>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+<div class="container">
+
+    
+    <div class="info-institucional">
+
+    <h2>Formulario de inscripción a un semillero de investigación</h2>
+
+    <p>
+        Bienvenido al proceso de inscripción a los Semilleros de Investigación de la Corporación Universitaria Americana.
+    </p>
+
+    <p>
+        A través de este formulario, podrás postularte para formar parte de un semillero de investigación.
+        La información proporcionada será utilizada para verificar el cumplimiento de los requisitos y formalizar tu vinculación.
+    </p>
+
+    <p>
+        Antes de completar este formulario, asegúrate de cumplir con los requisitos académicos establecidos por el programa :
+    </p>
+
+</div>
+<div class="requisitos">
+
+    <h3>Requisitos para la inscripción</h3>
+
+    <ul>
+        <li>Leer detalladamente el documento de la convocatoria.</li>
+        <li>Revisar el listado de semilleros de investigación vigentes.</li>
+        <li>
+            Diligenciar el Formato F IV 002 - Inscripción de Integrante a un Semillero de Investigación.
+            <a href="#" target="_blank">Descargar aquí</a>.
+        </li>
+        <li>Contar con la documentación requerida según tu tipo de vinculación.</li>
+        <li>Tener disponibilidad y compromiso con las actividades del semillero.</li>
+    </ul>
+
+</div>
+
+    <form id="formInscripcion">
+
+    <h3>Tipo de solicitante</h3>
+
+    <label>
+        <input type="radio" name="tipoSolicitante" value="Estudiante" required>
+        Estudiante
+    </label>
+
+    <label>
+        <input type="radio" name="tipoSolicitante" value="Egresado">
+        Egresado
+    </label>
+
+    <label>
+        Otro:
+        <input type="text" name="otroTipo" placeholder="Indique cuál">
+    </label>
+
+    <hr>
+
+    <h3>Datos del solicitante</h3>
+
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+
+    <input type="number" id="identificacion" placeholder="Número de identificación" required>
+
+    <input type="text" id="expedicion" placeholder="Lugar de expedición del ID" required>
+
+    <input type="date" id="fechaNacimiento" placeholder="Fecha de nacimiento" required>
+
+    <input type="text" id="lugarNacimiento" placeholder="Lugar de nacimiento" required>
+
+    <input type="text" id="direccion" placeholder="Dirección de residencia" required>
+
+    <input type="email" id="correo" placeholder="Correo electrónico" required>
+
+    <input type="number" id="telefono" placeholder="Teléfono / celular" required>
+
+    <input type="text" id="emergencia" placeholder="En caso de emergencia llamar a" required>
+
+    <hr>
+
+    <h3>Información académica</h3>
+
+    <input type="number" id="semestre" placeholder="Fecha de grado (si es egresado) "required>
+
+    <input type="number" id="semestre" placeholder="Semestre académico (mínimo 2)" required>
+
+    <input type="number" id="semestre" placeholder="Programa" required>
+
+    <input type="number" id="semestre" placeholder="Año de ingreso" required>
+
+    <input type="number" step="0.1" id="promedio" placeholder="Promedio académico (mínimo 3.5)" required>
+
+    <select id="semillero" required>
+        <option value="">Seleccione un semillero</option>
+        <option>Inteligencia Artificial</option>
+        <option>Desarrollo Web</option>
+        <option>Redes y Telecomunicaciones</option>
+        <option>Gestión Empresarial</option>
+    </select>
+
+    <textarea id="motivacion" placeholder="Motivación para ingresar al semillero" rows="4"></textarea>
+
+    <button type="submit">Enviar inscripción</button>
+
+</form>
+
+</div>
+
+<script>
+
+let usuario = JSON.parse(localStorage.getItem("usuario"));
+
+if (!usuario) {
+    window.location.href = "login.html";
+}
+
+/* HAMBURGUESA */
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+/* LOGOUT */
+function logout() {
+    localStorage.removeItem("usuario");
+    window.location.href = "login.html";
+}
+
+</script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

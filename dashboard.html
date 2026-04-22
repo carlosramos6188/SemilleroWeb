@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+nav {
+    background: #0000ff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+}
+.logo img {
+    height: 50px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    gap: 15px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* HAMBURGUESA */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+/* CONTENIDO */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* TITULOS */
+h1 {
+    color: #0000ff;
+}
+
+h2 {
+    color: #0000ff;
+}
+
+/* BADGE */
+#rol {
+    margin: 10px 0 15px 0;
+    padding: 8px 12px;
+    background: #eef2ff;
+    border-left: 4px solid #0000ff;
+    border-radius: 6px;
+}
+
+/* TARJETAS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #0000ff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.card span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0000ff;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 20px;
+    background: #0000ff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0000ff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #0000ff;
+        width: 200px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .menu a {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        <img src="img/logo.png" alt="Logo Universidad">
+    </div>
+
+    <div class="menu" id="menu"></div>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+<div class="container">
+
+    <h1>Panel del Sistema Universitario</h1>
+
+    <div id="rol"></div>
+
+    <h2>Estadísticas del Sistema</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            Total<br><span id="total">0</span>
+        </div>
+
+        <div class="card">
+            Pendientes<br><span id="pendientes">0</span>
+        </div>
+
+        <div class="card">
+            Aprobados<br><span id="aprobados">0</span>
+        </div>
+
+        <div class="card">
+            Rechazados<br><span id="rechazados">0</span>
+        </div>
+
+    </div>
+
+    <button onclick="logout()">Cerrar sesión</button>
+
+</div>
+
+<script>
+
+let usuario = JSON.parse(localStorage.getItem("usuario"));
+
+if (!usuario) {
+    window.location.href = "login.html";
+}
+
+/* ROL */
+document.getElementById("rol").innerHTML =
+"Rol actual: <strong>" + usuario.rol + "</strong>";
+
+/* MENU POR ROL */
+let menu = document.getElementById("menu");
+
+if (usuario.rol === "admin") {
+    menu.innerHTML = `
+        <a href="dashboard.html">Inicio</a>
+        <a href="lista.html">Solicitudes</a>
+        <a href="inscripcion.html">Registrar</a>
+        <a href="#" onclick="logout()">Salir</a>
+    `;
+}
+
+else if (usuario.rol === "coordinador") {
+    menu.innerHTML = `
+        <a href="dashboard.html">Inicio</a>
+        <a href="lista.html">Gestionar</a>
+        <a href="#" onclick="logout()">Salir</a>
+    `;
+}
+
+else {
+    menu.innerHTML = `
+        <a href="dashboard.html">Inicio</a>
+        <a href="inscripcion.html">Inscribirse</a>
+        <a href="lista.html">Estado</a>
+        <a href="#" onclick="logout()">Salir</a>
+    `;
+}
+
+/* HAMBURGUESA */
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+/* ESTADISTICAS */
+function cargarEstadisticas() {
+    let datos = JSON.parse(localStorage.getItem("inscritos")) || [];
+
+    let total = datos.length;
+    let pendientes = 0;
+    let aprobados = 0;
+    let rechazados = 0;
+
+    datos.forEach(est => {
+        let estado = est.estado || "Pendiente";
+
+        if (estado === "Pendiente") pendientes++;
+        if (estado === "Aprobado") aprobados++;
+        if (estado === "Rechazado") rechazados++;
+    });
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("pendientes").textContent = pendientes;
+    document.getElementById("aprobados").textContent = aprobados;
+    document.getElementById("rechazados").textContent = rechazados;
+}
+
+/* LOGOUT */
+function logout() {
+    localStorage.removeItem("usuario");
+    window.location.href = "login.html";
+}
+
+cargarEstadisticas();
+
+</script>
+
+</body>
+</html>
